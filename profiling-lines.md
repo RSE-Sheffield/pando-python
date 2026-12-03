@@ -24,10 +24,10 @@ exercises: 30
 ## Introduction
 
 <!-- Context -->
-Whilst profiling, you may find that function-level profiling highlights expensive methods where you can't easily determine the cause of the cost due to their complexity.
+Whilst profiling, you may find that function-level profiling highlights expensive functions where you can't easily determine the cause of the cost due to their complexity.
 
 <!-- What -->
-Line level profiling allows you to target specific methods to collect more granular metrics, which can help narrow the source of expensive computation further. Typically, line-level profiling will calculate the number of times each line is called and the total time spent executing each line. However, with the increased granularity come increased collection costs, which is why it's targeted to specific methods.
+Line level profiling allows you to target specific functions to collect more granular metrics, which can help narrow the source of expensive computation further. Typically, line-level profiling will calculate the number of times each line is called and the total time spent executing each line. However, with the increased granularity come increased collection costs, which is why it's targeted to specific functions.
 
 <!-- Why -->
 This allows lines that occupy a disproportionate amount of the total runtime to be quickly identified and investigated.
@@ -44,27 +44,10 @@ In this episode we will cover the usage of the line-level profiler `line_profile
 It is not part of the Python standard library, and therefore must be installed via pip.
 
 ```sh
-pip install line_profiler[all]
+pip install "line_profiler[all]"
 ```
 
-:::::::::::::::: spoiler
-
-### Mac OS
-
-If you are unable to install `line_profiler` via `pip` on MacOS. Instead it can be installed via `conda`.
-
-```sh
-conda install line_profiler
-```
-
-It may first be necessary to enable conda-forge.
-
-```sh
-conda config --add channels conda-forge
-```
-::::::::::::::::::::::::
-
-To use `line_profiler` decorate methods to be profiled with `@profile` which is imported from `line_profiler`.
+To use `line_profiler` decorate functions to be profiled with `@profile` which is imported from `line_profiler`.
 
 For example, the below code:
 
@@ -97,7 +80,7 @@ def is_prime(number):
 print(is_prime(1087))
 ```
 
-This tells `line_profiler` to collect metrics for the lines within the method `is_prime()`.
+This tells `line_profiler` to collect metrics for the lines within the function `is_prime()`.
 You can still execute your code as normal, and these changes will have no effect.
 
 Similar to the earlier tools, `line_profiler` can then be triggered via `kernprof`.
@@ -106,7 +89,7 @@ Similar to the earlier tools, `line_profiler` can then be triggered via `kernpro
 python -m kernprof -lvr my_script.py
 ```
 
-This will output a table per profiled method to console:
+This will output a table per profiled function to console:
 
 ```output
 Wrote profile results to my_script.py.lprof
@@ -139,8 +122,8 @@ The columns have the following definitions:
 | `% Time` | The time spent executing the line, including child function calls, relative to the other lines of the function. |
 | `Line Contents` | A copy of the line from the file. |
 
-As `line_profiler` must be attached to specific methods and cannot attach to a full Python file or project,
-if your Python file has significant code in the global scope it will be necessary to move it into a new method which can then instead be called from global scope.
+As `line_profiler` must be attached to specific functions and cannot attach to a full Python file or project,
+if your Python file has significant code in the global scope it will be necessary to move it into a new function which can then instead be called from global scope.
 
 The profile is also output to file, in this case `my_script.py.lprof`.
 This file is not human-readable, but can be printed to console by passing it to `line_profiler`, which will then display the same table as above.
@@ -148,7 +131,7 @@ This file is not human-readable, but can be printed to console by passing it to 
 ```sh
 python -m line_profiler -rm my_script.py.lprof
 ```
-<!-- TODO line_profiling significantly slows down the profiled methods. Is it possible to dynamically disable/enable profiling with `line_profiler`? kernprof -h implies so, but trial/error and docs is failing me -->
+<!-- TODO line_profiling significantly slows down the profiled functions. Is it possible to dynamically disable/enable profiling with `line_profiler`? kernprof -h implies so, but trial/error and docs is failing me -->
 
 ## Worked Example
 
@@ -175,7 +158,7 @@ for i in range(1, n + 1):
         print(i)
 ```
 
-As there are no methods, firstly it should be updated to move the code to be profiled into a method:
+As there are no functions, firstly it should be updated to move the code to be profiled into a function:
 
 ```python
 def fizzbuzz(n):
@@ -192,7 +175,7 @@ def fizzbuzz(n):
 fizzbuzz(100)
 ```
 
-Next the method can be decorated with `@profile` which must be imported via `line_profiler`:
+Next the function can be decorated with `@profile` which must be imported via `line_profiler`:
 
 ```python
 from line_profiler import profile
@@ -218,7 +201,7 @@ Now that the code has been decorated, it can be profiled!
 python -m kernprof -lvr fizzbuzz.py
 ```
 
-This will output a table per profiled method to console:
+This will output a table per profiled function to console:
 
 *If you run this locally it should be highlighted due to `-r` passed to `kernprof`.*
 
@@ -265,7 +248,7 @@ The `-r` argument passed to `kernprof` (or `line_profiler`) enables rich output,
 
 If you're more familiar with writing Python inside Jupyter notebooks you can, as with `snakeviz`, use `line_profiler` directly from inside notebooks. However, it is still necessary for the code you wish to profile to be placed within a function.
 
-First `line_profiler` must be installed and it's extension loaded.
+First `line_profiler` must be installed and its extension loaded.
 
 ```py
 !pip install line_profiler
@@ -307,7 +290,7 @@ Download and profile <a href="files/bubblesort/bubblesort.py" download>the Pytho
 
 > Bubblesort is a basic sorting algorithm, it is not considered to be efficient so in practice other sorting algorithms are typically used.
 >
-> The array to be sorted is iterated, with a pair-wise sort being applied to each element and it's neighbour.
+> The array to be sorted is iterated, with a pair-wise sort being applied to each element and its neighbour.
 > This can cause elements to rise (or sink) multiple positions in a single pass, hence the name bubblesort.
 > This iteration continues until the array is fully iterated with no elements being swapped.
 
@@ -316,7 +299,7 @@ The value of `elements` should be a positive integer as it represents the number
 
 :::::::::::::::::::::::: hint
 
-- Remember that the code needs to be moved into a method decorated with `@profile`
+- Remember that the code needs to be moved into a function decorated with `@profile`
 - This must be imported via `from line_profiler import profile`
 - 100 elements should be suitable for a quick profile
 
@@ -434,15 +417,15 @@ python -m line_profiler -rm predprey.py.lprof
 ## Exercise 2: Predator Prey
 
 During the function-level profiling episode, <a href="files/pred-prey/predprey.py" download>the Python predator prey model</a> was function-level profiled.
-This highlighted that `Grass::eaten()` (from `predprey.py:278`) occupies the majority of the runtime.
+This highlighted that `Grass.eaten()` (from `predprey.py:278`) occupies the majority of the runtime.
 
-Line-profile this method, using the output from the profile consider how it might be optimised.
+Line-profile this function, using the output from the profile consider how it might be optimised.
 
 :::::::::::::::::::::::: hint
 
 - Remember that the function needs to be decorated with `@profile`
 - This must be imported via `from line_profiler import profile`
-- Line-level profiling `Grass::eaten()`, the most called function will slow it down significantly. You may wish to reduce the number of steps `predprey.py:305`.
+- Line-level profiling `Grass.eaten()`, the most called function will slow it down significantly. You may wish to reduce the number of steps passed as an argument.
 
 :::::::::::::::::::::::::::::::::
 
@@ -463,7 +446,7 @@ from line_profiler import profile
 
 `line_profiler` can then be executed via `python -m kernprof -lvr predprey.py <steps>`.
 
-Since this will take much longer to run due to `line_profiler`, you may wish to profile fewer `steps` than you did in the function-level profiling exercise (250 was suggested for a full run).
+Since this will take much longer to run due to `line_profiler`, you may wish to profile fewer `steps` (e.g., use 30 steps instead of the 200 steps used in the function-level profiling exercise).
 In this instance it may change the profiling output slightly, as the number of `Prey` and their member variables evaluated by this method both change as the model progresses, but the overall pattern is likely to remain similar.
 
 Alternatively, you can kill the profiling process (e.g. `ctrl + c`) after a minute and the currently collected partial profiling information will be output.
@@ -474,7 +457,7 @@ This will produce output similar to that below.
 Wrote profile results to predprey.py.lprof
 Timer unit: 1e-06 s
 
-Total time: 101.573 s
+Total time: 92.9366 s
 File: predprey.py
 Function: eaten at line 278
 
@@ -482,33 +465,33 @@ Line #      Hits         Time  Per Hit   % Time  Line Contents
 ==============================================================
    278                                               @profile
    279                                               def eaten(self, prey_list):
-   280   1250000     227663.1      0.2      0.2          if self.available:
-   281   1201630     165896.4      0.1      0.2              prey_index = -1
-   282   1201630     166219.0      0.1      0.2              closest_prey = GRASS_EAT_DISTANCE
+   280   1000000     122091.0      0.1      0.1          if self.available:
+   281    735158      50360.0      0.1      0.1              prey_index = -1
+   282    735158      66788.0      0.1      0.1              closest_prey = GRASS_EAT_DISTANCE
    283
    284                                                       # Iterate prey_location messages to find the closest prey
-   285 198235791   29227902.1      0.1     28.8              for i in range(len(prey_list)):
-   286 197034161   30158318.8      0.2     29.7                  prey = prey_list[i]
-   287 197034161   38781451.1      0.2     38.2                  if prey.life < PREY_HUNGER_THRESH:
+   285 271999493   32227115.0      0.1     34.7              for i in range(len(prey_list)):
+   286 271264335   20278656.0      0.1     21.8                  prey = prey_list[i]
+   287 271264335   20704920.0      0.1     22.3                  if prey.life < PREY_HUNGER_THRESH:
    288                                                               # Check if they are within interaction radius
-   289   2969470     579923.4      0.2      0.6                      dx = self.x - prey.x
-   290   2969470     552092.2      0.2      0.5                      dy = self.y - prey.y
-   291   2969470     938669.8      0.3      0.9                      distance = math.sqrt(dx*dx + dy*dy)
+   289  61656593    4448711.0      0.1      4.8                      dx = self.x - prey.x
+   290  61656593    4591001.0      0.1      4.9                      dy = self.y - prey.y
+   291  61656593    5975450.0      0.1      6.4                      distance = math.sqrt(dx*dx + dy*dy)
    292
-   293   2969470     552853.8      0.2      0.5                      if distance < closest_prey:
-   294      2532        469.3      0.2      0.0                          prey_index = i
-   295      2532        430.1      0.2      0.0                          closest_prey = distance
+   293  61656593    4273085.0      0.1      4.6                      if distance < closest_prey:
+   294     13067        921.0      0.1      0.0                          prey_index = i
+   295     13067        843.0      0.1      0.0                          closest_prey = distance
    296
-   297   1201630     217534.5      0.2      0.2              if prey_index >= 0:
+   297    735158     189561.0      0.3      0.2              if prey_index >= 0:
    298                                                           # Add grass eaten message
-   299      2497       2181.8      0.9      0.0                  prey_list[prey_index].life += GAIN_FROM_FOOD_PREY
+   299     12078       2743.0      0.2      0.0                  prey_list[prey_index].life += GAIN_FROM_FOOD_PREY
    300
    301                                                           # Update grass agent variables
-   302      2497        793.9      0.3      0.0                  self.dead_cycles = 0
-   303      2497        631.0      0.3      0.0                  self.available = 0
+   302     12078       1244.0      0.1      0.0                  self.dead_cycles = 0
+   303     12078       3132.0      0.3      0.0                  self.available = 0
 ```
 
-From the profiling output it can be seen that lines 285-287 occupy over 90% of the method's runtime!
+From the profiling output it can be seen that lines 285-287 occupy almost 80% of the function's runtime!
 
 ```python
             for i in range(len(prey_list)):
@@ -516,9 +499,9 @@ From the profiling output it can be seen that lines 285-287 occupy over 90% of t
                 if prey.life < PREY_HUNGER_THRESH:
 ```
 
-Given that the following line 289 only has a relative 0.6% time, it can be understood that the vast majority of times the condition `prey.life < PREY_HUNGER_THRESH` is evaluated it does not proceed.
+Given that these lines have 271.3 million hits, while the following lines only has 61.7 million, it appears that the vast majority of times, the condition `prey.life < PREY_HUNGER_THRESH` is not fulfilled.
 
-Remembering that this method is executed once per each of the 5000 `Grass` agents each step of the model, it could make sense to pre-filter `prey_list` once each time-step before it is passed to `Grass::eaten()`. This would greatly reduce the number of `Prey` iterated, reducing the cost of the method.
+Remembering that this function is executed once for each of the 5000 `Grass` agents during each time step of the model, it could make sense to pre-filter `prey_list` once per time step before it is passed to `Grass.eaten()`. This would greatly reduce the number of `Prey` iterated, reducing the cost of the function.
 
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
@@ -526,9 +509,9 @@ Remembering that this method is executed once per each of the 5000 `Grass` agent
 
 ::::::::::::::::::::::::::::::::::::: keypoints
 
-- Specific methods can be line-level profiled if decorated with `@profile` that is imported from `line_profiler`.
+- Specific functions can be line-level profiled if decorated with `@profile` that is imported from `line_profiler`.
 - `kernprof` executes `line_profiler` via `python -m kernprof -lvr <script name> <arguments>`.
-- Code in global scope must be wrapped in a method if it is to be profiled with `line_profiler`.
+- Code in global scope must be wrapped in a function if it is to be profiled with `line_profiler`.
 - The output from `line_profiler` lists the absolute and relative time spent per line for each targeted function.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
