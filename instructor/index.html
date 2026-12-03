@@ -211,7 +211,8 @@
 
     <div id="flush-collapsecurrent" class="accordion-collapse collapse show" data-bs-parent="#accordionFlushcurrent">
       <div class="accordion-body">
-        <ul><li><a href="#learning-objectives">Learning Objectives</a></li>
+        <ul><li><a href="#motivation">Motivation</a></li>
+<li><a href="#learning-objectives">Learning Objectives</a></li>
         </ul></div><!--/div.accordion-body-->
     </div><!--/div.accordion-collapse-->
 
@@ -230,7 +231,7 @@
 <div class="accordion accordion-flush" id="accordionFlush3">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading3">
-        <a href="profiling-functions.html">2. Function Level Profiling</a>
+        <a href="profiling-functions.html">2. Function-Level Profiling</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -409,7 +410,41 @@ afternoon.</p>
 <p>If you would like to register to take the course, check the <a href="registration.html">registration information</a>.
 <!-- TODO: course duration? -->
 <!-- TODO: confident code syllabus? --></p>
-<section><h2 class="section-heading" id="learning-objectives">Learning Objectives<a class="anchor" aria-label="anchor" href="#learning-objectives"></a></h2>
+<section><h2 class="section-heading" id="motivation">Motivation<a class="anchor" aria-label="anchor" href="#motivation"></a></h2>
+<hr class="half-width"><p>Why might you want to profile and optimise your code?</p>
+<p>The simplest answer is that optimisation let you get results faster.
+It may also allow you to scale up your code to perform larger analyses
+that would otherwise have taken too long to be practical.</p>
+<p>Making your code faster can have additional benefits: faster software
+uses less compute power. If you use paid-for compute resources, such as
+cloud computing or some HPC facilities, optimising your code can
+therefore reduce your costs.</p>
+<p>Using less computing power also helps make your software more
+environmentally sustainable. As funders and research institutions set
+Net Zero goals, and computationally-intensive research expands,
+sustainability is increasingly becoming a concern for researchers.</p>
+<div id="green-computing" class="callout">
+<div class="callout-square">
+<i class="callout-icon" data-feather="bell"></i>
+</div>
+<span class="callout-header">Callout</span>
+<div id="green-computing" class="callout-inner">
+<h3 class="callout-title">Green computing</h3>
+<div class="callout-content">
+<p>To find out more about sustainable computing, visit the <a href="https://www.software.ac.uk/GreenDiSC" class="external-link">Green DiSC</a> website or
+see this <a href="https://learn.greensoftware.foundation/" class="external-link">online
+training</a> from the Green Software Foundation.</p>
+</div>
+</div>
+</div>
+<p>However, it’s sensible to focus your optimisation efforts on the
+parts of the code that take the longest. This is where profiling comes
+in: by profiling your code, you can identify which parts contribute the
+most to its runtime, and target these for optimisation. Even if you
+don’t find any major performance gains, profiling can give you a better
+understanding of what your code is doing, or give you confidence that
+the performance of your code matches your expectations.</p>
+</section><section><h2 class="section-heading" id="learning-objectives">Learning Objectives<a class="anchor" aria-label="anchor" href="#learning-objectives"></a></h2>
 <hr class="half-width"><!-- Aim for 3-4 objectives for every 6 hours of training --><!-- SMART Objectives
     - Specific
     - Measurable
@@ -462,12 +497,12 @@ of profiler to use?<br>Which test case should be profiled?
 <span class="visually-hidden">Duration: </span>00h 25m
 </td>
 <td>
- 2. <a href="profiling-functions.html">Function Level Profiling</a>
+ 2. <a href="profiling-functions.html">Function-Level Profiling</a>
 </td>
 <td>
-When is function level profiling appropriate?<br>How can
+When is function-level profiling appropriate?<br>How can
 <code>cProfile</code> and <code>snakeviz</code> be used to profile a
-Python program?<br>How are the outputs from function level profiling
+Python program?<br>How are the outputs from function-level profiling
 interpreted?
 </td>
 </tr><tr><td>
@@ -615,7 +650,7 @@ Download the [data zip file](https://example.com/FIXME) and unzip it to your Des
 <h3 class="callout-title">Details</h3>
 <div class="callout-content">
 <p>This course was originally developed using Python 3.11 and last
-tested with Python 3.13. We recommend that you have a Python 3.13
+tested with Python 3.14. We recommend that you have a Python 3.14
 environment.</p>
 <p>You may want to create a new Python virtual environment for the
 course, this can be done with your preferred Python environment manager
@@ -626,7 +661,7 @@ a new environment using the following command:</p>
 <div class="codewrapper sourceCode" id="cb1">
 <h3 class="code-label">SH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode sh" tabindex="0"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="ex">conda</span> create <span class="at">--name</span> prof_opt python=3.13</span>
+<pre class="sourceCode sh" tabindex="0"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="ex">conda</span> create <span class="at">--name</span> prof_opt python=3.14</span>
 <span id="cb1-2"><a href="#cb1-2" tabindex="-1" aria-label="code-block-1-2"></a><span class="ex">conda</span> activate prof_opt</span></code></pre>
 </div>
 <p>The non-core Python packages required by the course are
@@ -645,7 +680,7 @@ or Python IDE, so make sure you have your favourite available.</p>
 <button class="accordion-button instructor-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseInstructor1" aria-expanded="false" aria-controls="collapseInstructor1">
   <h3 class="accordion-header" id="headingInstructor1">  <div class="note-square"><i aria-hidden="true" class="callout-icon" data-feather="edit-2"></i></div> Instructor Note </h3>
 </button>
-<div id="collapseInstructor1" class="accordion-collapse collapse" aria-labelledby="headingInstructor1" data-bs-parent="#accordionInstructor1">
+<div id="collapseInstructor1" class="accordion-collapse collapse" data-bs-parent="#accordionInstructor1" aria-labelledby="headingInstructor1">
 <div class="accordion-body">
 <p>As the instructor, you should additionally install the
 <code>shapely</code> package, which you may need for a brief demo during
@@ -722,8 +757,8 @@ any links that you are not going to use.
   "url": "https://rse.shef.ac.uk/pando-python/instructor/index.html",
   "identifier": "https://rse.shef.ac.uk/pando-python/instructor/index.html",
   "dateCreated": "2024-02-01",
-  "dateModified": "2026-12-01",
-  "datePublished": "2026-12-01"
+  "dateModified": "2026-12-03",
+  "datePublished": "2026-12-03"
 }
 
   </script><script>

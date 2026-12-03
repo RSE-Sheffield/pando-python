@@ -263,7 +263,7 @@
 <div class="accordion accordion-flush" id="accordionFlush3">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading3">
-        <a href="profiling-functions.html">2. Function Level Profiling</a>
+        <a href="profiling-functions.html">2. Function-Level Profiling</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -494,7 +494,7 @@ access to the source code?</p>
 <p>Was more money saved by not investigating performance than committing
 time to profiling and fixing the issue?</p>
 <hr>
-<br></section><section id="profiling-functions"><h2 class="section-heading"><a href="profiling-functions.html">Function Level Profiling</a></h2>
+<br></section><section id="profiling-functions"><h2 class="section-heading"><a href="profiling-functions.html">Function-Level Profiling</a></h2>
 <hr class="half-width">
 <h3 id="profiling-functions-headingInstructor1">
 <a href="profiling-functions.html#headingInstructor1">Instructor Note</a><a class="anchor" aria-label="anchor" href="#profiling-functions-headingInstructor1"></a>
@@ -522,7 +522,7 @@ dropdown.</p>
 <a href="profiling-functions.html#headingInstructor3">Instructor Note</a><a class="anchor" aria-label="anchor" href="#profiling-functions-headingInstructor3"></a>
 </h3>
 <p>Arguments 1-9 passed to <code>travellingsales.py</code> should
-execute relatively fast (less than a minute)</p>
+execute relatively fast (less than a minute).</p>
 <p>This will be slower via the profiler, and is likely to vary on
 different hardware.</p>
 <p>Larger values should be avoided.</p>
@@ -564,10 +564,10 @@ can be opened be to save waiting for the profiler.</p>
 <ul>
 <li><a href="../files/pred-prey/predprey.py.lprof" download>files/pred-prey/predprey.py.lprof</a></li>
 </ul>
-<div class="codewrapper sourceCode" id="cb20">
+<div class="codewrapper sourceCode" id="cb18">
 <h3 class="code-label">SH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode sh" tabindex="0"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" tabindex="-1" aria-label="code-block-20-1"></a><span class="ex">python</span> <span class="at">-m</span> line_profiler <span class="at">-rm</span> predprey.py.lprof</span></code></pre>
+<pre class="sourceCode sh" tabindex="0"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" tabindex="-1" aria-label="code-block-18-1"></a><span class="ex">python</span> <span class="at">-m</span> line_profiler <span class="at">-rm</span> predprey.py.lprof</span></code></pre>
 </div>
 <hr>
 <br></section><section id="profiling-conclusion"><h2 class="section-heading"><a href="profiling-conclusion.html">Profiling Conclusion</a></h2>
@@ -578,7 +578,7 @@ can be opened be to save waiting for the profiler.</p>
 </h3>
 <ul>
 <li>Fixtures: A test fixture is a common class which multiple tests can
-inherit from. This class will typically include methods that perform
+inherit from. This class will typically include functions that perform
 common initialisation and teardown actions around the behaviour to be
 tested. This reduces repeated code.</li>
 <li>Mocking: If you wish to test a feature which would relies on a live
@@ -734,8 +734,8 @@ simplified example.</p>
   "url": "https://rse.shef.ac.uk/pando-python/instructor/instructor-notes.html",
   "identifier": "https://rse.shef.ac.uk/pando-python/instructor/instructor-notes.html",
   "dateCreated": "2024-02-01",
-  "dateModified": "2026-12-01",
-  "datePublished": "2026-12-01"
+  "dateModified": "2026-12-03",
+  "datePublished": "2026-12-03"
 }
 
   </script><script>

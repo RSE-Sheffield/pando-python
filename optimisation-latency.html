@@ -219,7 +219,7 @@
 <div class="accordion accordion-flush" id="accordionFlush3">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading3">
-        <a href="profiling-functions.html">2. Function Level Profiling</a>
+        <a href="profiling-functions.html">2. Function-Level Profiling</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -396,7 +396,7 @@
       </div>
       <hr></nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Understanding Latency</h1>
-        <p>Last updated on 2025-05-11 |
+        <p>Last updated on 2026-12-03 |
 
         <a href="https://github.com/carpentries-incubator/pando-python/edit/main/episodes/optimisation-latency.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -469,7 +469,7 @@ a single file, and in the other, 1000 file segments.</p>
 <pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="im">import</span> os, time</span>
 <span id="cb1-2"><a href="#cb1-2" tabindex="-1" aria-label="code-block-1-2"></a></span>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1" aria-label="code-block-1-3"></a><span class="co"># Generate 10MB</span></span>
-<span id="cb1-4"><a href="#cb1-4" tabindex="-1" aria-label="code-block-1-4"></a>data_len <span class="op">=</span> <span class="dv">10000000</span></span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1" aria-label="code-block-1-4"></a>data_len <span class="op">=</span> <span class="dv">10_000_000</span></span>
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1" aria-label="code-block-1-5"></a>data <span class="op">=</span> os.urandom(data_len)</span>
 <span id="cb1-6"><a href="#cb1-6" tabindex="-1" aria-label="code-block-1-6"></a>file_ct <span class="op">=</span> <span class="dv">1000</span></span>
 <span id="cb1-7"><a href="#cb1-7" tabindex="-1" aria-label="code-block-1-7"></a>file_len <span class="op">=</span> <span class="bu">int</span>(data_len<span class="op">/</span>file_ct)</span>
@@ -500,12 +500,12 @@ a single file, and in the other, 1000 file segments.</p>
 <span id="cb1-32"><a href="#cb1-32" tabindex="-1" aria-label="code-block-1-32"></a>    small_file.close()</span>
 <span id="cb1-33"><a href="#cb1-33" tabindex="-1" aria-label="code-block-1-33"></a>small_read_s <span class="op">=</span> time.perf_counter() <span class="op">-</span> start</span>
 <span id="cb1-34"><a href="#cb1-34" tabindex="-1" aria-label="code-block-1-34"></a><span class="co"># Print Summary</span></span>
-<span id="cb1-35"><a href="#cb1-35" tabindex="-1" aria-label="code-block-1-35"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="dv">1</span><span class="sc">:5d}</span><span class="ss">x</span><span class="sc">{</span>data_len<span class="op">/</span><span class="dv">1000000</span><span class="sc">}</span><span class="ss">MB Write: </span><span class="sc">{</span>large_write_s<span class="sc">:.5f}</span><span class="ss"> seconds"</span>)</span>
+<span id="cb1-35"><a href="#cb1-35" tabindex="-1" aria-label="code-block-1-35"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="dv">1</span><span class="sc">:5d}</span><span class="ss">x</span><span class="sc">{</span>data_len<span class="op">/</span><span class="dv">1_000_000</span><span class="sc">}</span><span class="ss">MB Write: </span><span class="sc">{</span>large_write_s<span class="sc">:.5f}</span><span class="ss"> seconds"</span>)</span>
 <span id="cb1-36"><a href="#cb1-36" tabindex="-1" aria-label="code-block-1-36"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>file_ct<span class="sc">:5d}</span><span class="ss">x</span><span class="sc">{</span>file_len<span class="op">/</span><span class="dv">1000</span><span class="sc">}</span><span class="ss">KB Write: </span><span class="sc">{</span>small_write_s<span class="sc">:.5f}</span><span class="ss"> seconds"</span>)</span>
-<span id="cb1-37"><a href="#cb1-37" tabindex="-1" aria-label="code-block-1-37"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="dv">1</span><span class="sc">:5d}</span><span class="ss">x</span><span class="sc">{</span>data_len<span class="op">/</span><span class="dv">1000000</span><span class="sc">}</span><span class="ss">MB Read: </span><span class="sc">{</span>large_read_s<span class="sc">:.5f}</span><span class="ss"> seconds"</span>)</span>
+<span id="cb1-37"><a href="#cb1-37" tabindex="-1" aria-label="code-block-1-37"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="dv">1</span><span class="sc">:5d}</span><span class="ss">x</span><span class="sc">{</span>data_len<span class="op">/</span><span class="dv">1_000_000</span><span class="sc">}</span><span class="ss">MB Read: </span><span class="sc">{</span>large_read_s<span class="sc">:.5f}</span><span class="ss"> seconds"</span>)</span>
 <span id="cb1-38"><a href="#cb1-38" tabindex="-1" aria-label="code-block-1-38"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>file_ct<span class="sc">:5d}</span><span class="ss">x</span><span class="sc">{</span>file_len<span class="op">/</span><span class="dv">1000</span><span class="sc">}</span><span class="ss">KB Read: </span><span class="sc">{</span>small_read_s<span class="sc">:.5f}</span><span class="ss"> seconds"</span>)</span>
-<span id="cb1-39"><a href="#cb1-39" tabindex="-1" aria-label="code-block-1-39"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>file_ct<span class="sc">:5d}</span><span class="ss">x</span><span class="sc">{</span>file_len<span class="op">/</span><span class="dv">1000</span><span class="sc">}</span><span class="ss">KB Write was </span><span class="sc">{</span>small_write_s<span class="op">/</span>large_write_s<span class="sc">:.1f}</span><span class="ss"> slower than 1x</span><span class="sc">{</span>data_len<span class="op">/</span><span class="dv">1000000</span><span class="sc">}</span><span class="ss">MB Write"</span>)</span>
-<span id="cb1-40"><a href="#cb1-40" tabindex="-1" aria-label="code-block-1-40"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>file_ct<span class="sc">:5d}</span><span class="ss">x</span><span class="sc">{</span>file_len<span class="op">/</span><span class="dv">1000</span><span class="sc">}</span><span class="ss">KB Read was </span><span class="sc">{</span>small_read_s<span class="op">/</span>large_read_s<span class="sc">:.1f}</span><span class="ss"> slower than 1x</span><span class="sc">{</span>data_len<span class="op">/</span><span class="dv">1000000</span><span class="sc">}</span><span class="ss">MB Read"</span>)</span>
+<span id="cb1-39"><a href="#cb1-39" tabindex="-1" aria-label="code-block-1-39"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>file_ct<span class="sc">:5d}</span><span class="ss">x</span><span class="sc">{</span>file_len<span class="op">/</span><span class="dv">1000</span><span class="sc">}</span><span class="ss">KB Write was </span><span class="sc">{</span>small_write_s<span class="op">/</span>large_write_s<span class="sc">:.1f}</span><span class="ss"> slower than 1x</span><span class="sc">{</span>data_len<span class="op">/</span><span class="dv">1_000_000</span><span class="sc">}</span><span class="ss">MB Write"</span>)</span>
+<span id="cb1-40"><a href="#cb1-40" tabindex="-1" aria-label="code-block-1-40"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>file_ct<span class="sc">:5d}</span><span class="ss">x</span><span class="sc">{</span>file_len<span class="op">/</span><span class="dv">1000</span><span class="sc">}</span><span class="ss">KB Read was </span><span class="sc">{</span>small_read_s<span class="op">/</span>large_read_s<span class="sc">:.1f}</span><span class="ss"> slower than 1x</span><span class="sc">{</span>data_len<span class="op">/</span><span class="dv">1_000_000</span><span class="sc">}</span><span class="ss">MB Read"</span>)</span>
 <span id="cb1-41"><a href="#cb1-41" tabindex="-1" aria-label="code-block-1-41"></a><span class="co"># Cleanup</span></span>
 <span id="cb1-42"><a href="#cb1-42" tabindex="-1" aria-label="code-block-1-42"></a>os.remove(<span class="st">"large.bin"</span>)</span>
 <span id="cb1-43"><a href="#cb1-43" tabindex="-1" aria-label="code-block-1-43"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(file_ct):</span>
@@ -557,37 +557,39 @@ by parallelising downloads.</p>
 <span id="cb3-14"><a href="#cb3-14" tabindex="-1" aria-label="code-block-3-14"></a><span class="kw">def</span> sequentialDownload():</span>
 <span id="cb3-15"><a href="#cb3-15" tabindex="-1" aria-label="code-block-3-15"></a>    <span class="cf">for</span> mass <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>, <span class="dv">20</span>):</span>
 <span id="cb3-16"><a href="#cb3-16" tabindex="-1" aria-label="code-block-3-16"></a>        url <span class="op">=</span> <span class="ss">f"https://github.com/SNEWS2/snewpy-models-ccsn/raw/refs/heads/main/models/Warren_2020/stir_a1.23/stir_multimessenger_a1.23_m</span><span class="sc">{</span>mass<span class="sc">}</span><span class="ss">.0.h5"</span></span>
-<span id="cb3-17"><a href="#cb3-17" tabindex="-1" aria-label="code-block-3-17"></a>        f <span class="op">=</span> download_file(url, <span class="ss">f"seq_</span><span class="sc">{</span>mass<span class="sc">}</span><span class="ss">.h5"</span>)</span>
-<span id="cb3-18"><a href="#cb3-18" tabindex="-1" aria-label="code-block-3-18"></a>        downloaded_files.append(f)</span>
-<span id="cb3-19"><a href="#cb3-19" tabindex="-1" aria-label="code-block-3-19"></a></span>
-<span id="cb3-20"><a href="#cb3-20" tabindex="-1" aria-label="code-block-3-20"></a><span class="kw">def</span> parallelDownload():</span>
-<span id="cb3-21"><a href="#cb3-21" tabindex="-1" aria-label="code-block-3-21"></a>    <span class="co"># Initialise a pool of 6 threads to share the workload</span></span>
-<span id="cb3-22"><a href="#cb3-22" tabindex="-1" aria-label="code-block-3-22"></a>    pool <span class="op">=</span> ThreadPoolExecutor(max_workers<span class="op">=</span><span class="dv">6</span>)</span>
-<span id="cb3-23"><a href="#cb3-23" tabindex="-1" aria-label="code-block-3-23"></a>    jobs <span class="op">=</span> []</span>
-<span id="cb3-24"><a href="#cb3-24" tabindex="-1" aria-label="code-block-3-24"></a>    <span class="co"># Submit each download to be executed by the thread pool</span></span>
-<span id="cb3-25"><a href="#cb3-25" tabindex="-1" aria-label="code-block-3-25"></a>    <span class="cf">for</span> mass <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>, <span class="dv">20</span>):</span>
-<span id="cb3-26"><a href="#cb3-26" tabindex="-1" aria-label="code-block-3-26"></a>        url <span class="op">=</span> <span class="ss">f"https://github.com/SNEWS2/snewpy-models-ccsn/raw/refs/heads/main/models/Warren_2020/stir_a1.23/stir_multimessenger_a1.23_m</span><span class="sc">{</span>mass<span class="sc">}</span><span class="ss">.0.h5"</span></span>
-<span id="cb3-27"><a href="#cb3-27" tabindex="-1" aria-label="code-block-3-27"></a>        local_filename <span class="op">=</span> <span class="ss">f"par_</span><span class="sc">{</span>mass<span class="sc">}</span><span class="ss">.h5"</span></span>
-<span id="cb3-28"><a href="#cb3-28" tabindex="-1" aria-label="code-block-3-28"></a>        jobs.append(pool.submit(download_file, url, local_filename))</span>
-<span id="cb3-29"><a href="#cb3-29" tabindex="-1" aria-label="code-block-3-29"></a></span>
-<span id="cb3-30"><a href="#cb3-30" tabindex="-1" aria-label="code-block-3-30"></a>    <span class="co"># Collect the results (and errors) as the jobs are completed</span></span>
-<span id="cb3-31"><a href="#cb3-31" tabindex="-1" aria-label="code-block-3-31"></a>    <span class="cf">for</span> result <span class="kw">in</span> as_completed(jobs):        </span>
-<span id="cb3-32"><a href="#cb3-32" tabindex="-1" aria-label="code-block-3-32"></a>        <span class="cf">if</span> result.exception() <span class="kw">is</span> <span class="va">None</span>:</span>
-<span id="cb3-33"><a href="#cb3-33" tabindex="-1" aria-label="code-block-3-33"></a>            <span class="co"># handle return values of the parallelised function</span></span>
-<span id="cb3-34"><a href="#cb3-34" tabindex="-1" aria-label="code-block-3-34"></a>            f <span class="op">=</span> result.result()</span>
-<span id="cb3-35"><a href="#cb3-35" tabindex="-1" aria-label="code-block-3-35"></a>            downloaded_files.append(f)</span>
-<span id="cb3-36"><a href="#cb3-36" tabindex="-1" aria-label="code-block-3-36"></a>        <span class="cf">else</span>:</span>
-<span id="cb3-37"><a href="#cb3-37" tabindex="-1" aria-label="code-block-3-37"></a>            <span class="co"># handle errors</span></span>
-<span id="cb3-38"><a href="#cb3-38" tabindex="-1" aria-label="code-block-3-38"></a>            <span class="bu">print</span>(result.exception())</span>
-<span id="cb3-39"><a href="#cb3-39" tabindex="-1" aria-label="code-block-3-39"></a></span>
-<span id="cb3-40"><a href="#cb3-40" tabindex="-1" aria-label="code-block-3-40"></a>    pool.shutdown(wait<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb3-41"><a href="#cb3-41" tabindex="-1" aria-label="code-block-3-41"></a></span>
-<span id="cb3-42"><a href="#cb3-42" tabindex="-1" aria-label="code-block-3-42"></a></span>
-<span id="cb3-43"><a href="#cb3-43" tabindex="-1" aria-label="code-block-3-43"></a><span class="bu">print</span>(<span class="ss">f"sequentialDownload: </span><span class="sc">{</span>timeit(sequentialDownload, <span class="bu">globals</span><span class="op">=</span><span class="bu">globals</span>(), number<span class="op">=</span><span class="dv">1</span>)<span class="sc">:.3f}</span><span class="ss"> s"</span>)</span>
-<span id="cb3-44"><a href="#cb3-44" tabindex="-1" aria-label="code-block-3-44"></a><span class="bu">print</span>(downloaded_files)</span>
-<span id="cb3-45"><a href="#cb3-45" tabindex="-1" aria-label="code-block-3-45"></a>downloaded_files <span class="op">=</span> []</span>
-<span id="cb3-46"><a href="#cb3-46" tabindex="-1" aria-label="code-block-3-46"></a><span class="bu">print</span>(<span class="ss">f"parallelDownload: </span><span class="sc">{</span>timeit(parallelDownload, <span class="bu">globals</span><span class="op">=</span><span class="bu">globals</span>(), number<span class="op">=</span><span class="dv">1</span>)<span class="sc">:.3f}</span><span class="ss"> s"</span>)</span>
-<span id="cb3-47"><a href="#cb3-47" tabindex="-1" aria-label="code-block-3-47"></a><span class="bu">print</span>(downloaded_files)</span></code></pre>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1" aria-label="code-block-3-17"></a>        local_filename <span class="op">=</span> <span class="ss">f"seq_</span><span class="sc">{</span>mass<span class="sc">}</span><span class="ss">.h5"</span></span>
+<span id="cb3-18"><a href="#cb3-18" tabindex="-1" aria-label="code-block-3-18"></a>        <span class="cf">try</span>:</span>
+<span id="cb3-19"><a href="#cb3-19" tabindex="-1" aria-label="code-block-3-19"></a>            f <span class="op">=</span> download_file(url, local_filename)</span>
+<span id="cb3-20"><a href="#cb3-20" tabindex="-1" aria-label="code-block-3-20"></a>            downloaded_files.append(f)</span>
+<span id="cb3-21"><a href="#cb3-21" tabindex="-1" aria-label="code-block-3-21"></a>        <span class="cf">except</span> <span class="pp">Exception</span>:</span>
+<span id="cb3-22"><a href="#cb3-22" tabindex="-1" aria-label="code-block-3-22"></a>            <span class="bu">print</span>(<span class="ss">f"Downloading </span><span class="sc">{</span>local_filename<span class="sc">}</span><span class="ss"> failed."</span>)</span>
+<span id="cb3-23"><a href="#cb3-23" tabindex="-1" aria-label="code-block-3-23"></a></span>
+<span id="cb3-24"><a href="#cb3-24" tabindex="-1" aria-label="code-block-3-24"></a><span class="kw">def</span> parallelDownload():</span>
+<span id="cb3-25"><a href="#cb3-25" tabindex="-1" aria-label="code-block-3-25"></a>    <span class="co"># Initialise a pool of 6 threads to share the workload</span></span>
+<span id="cb3-26"><a href="#cb3-26" tabindex="-1" aria-label="code-block-3-26"></a>    <span class="cf">with</span> ThreadPoolExecutor(max_workers<span class="op">=</span><span class="dv">6</span>) <span class="im">as</span> pool:</span>
+<span id="cb3-27"><a href="#cb3-27" tabindex="-1" aria-label="code-block-3-27"></a>        jobs <span class="op">=</span> {}</span>
+<span id="cb3-28"><a href="#cb3-28" tabindex="-1" aria-label="code-block-3-28"></a>        <span class="cf">for</span> mass <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>, <span class="dv">20</span>):</span>
+<span id="cb3-29"><a href="#cb3-29" tabindex="-1" aria-label="code-block-3-29"></a>            url <span class="op">=</span> <span class="ss">f"https://github.com/SNEWS2/snewpy-models-ccsn/raw/refs/heads/main/models/Warren_2020/stir_a1.23/stir_multimessenger_a1.23_m</span><span class="sc">{</span>mass<span class="sc">}</span><span class="ss">.0.h5"</span></span>
+<span id="cb3-30"><a href="#cb3-30" tabindex="-1" aria-label="code-block-3-30"></a>            local_filename <span class="op">=</span> <span class="ss">f"par_</span><span class="sc">{</span>mass<span class="sc">}</span><span class="ss">.h5"</span></span>
+<span id="cb3-31"><a href="#cb3-31" tabindex="-1" aria-label="code-block-3-31"></a>            <span class="co"># Submit each download to be executed by the thread pool</span></span>
+<span id="cb3-32"><a href="#cb3-32" tabindex="-1" aria-label="code-block-3-32"></a>            job <span class="op">=</span> pool.submit(download_file, url, local_filename)</span>
+<span id="cb3-33"><a href="#cb3-33" tabindex="-1" aria-label="code-block-3-33"></a>            jobs[job] <span class="op">=</span> local_filename</span>
+<span id="cb3-34"><a href="#cb3-34" tabindex="-1" aria-label="code-block-3-34"></a></span>
+<span id="cb3-35"><a href="#cb3-35" tabindex="-1" aria-label="code-block-3-35"></a>        <span class="co"># Collect the results (and errors) as the jobs are completed</span></span>
+<span id="cb3-36"><a href="#cb3-36" tabindex="-1" aria-label="code-block-3-36"></a>        <span class="cf">for</span> job <span class="kw">in</span> as_completed(jobs):        </span>
+<span id="cb3-37"><a href="#cb3-37" tabindex="-1" aria-label="code-block-3-37"></a>            <span class="cf">if</span> job.exception() <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb3-38"><a href="#cb3-38" tabindex="-1" aria-label="code-block-3-38"></a>                <span class="co"># return value of the executed function is available as job.result()</span></span>
+<span id="cb3-39"><a href="#cb3-39" tabindex="-1" aria-label="code-block-3-39"></a>                downloaded_files.append(job.result())</span>
+<span id="cb3-40"><a href="#cb3-40" tabindex="-1" aria-label="code-block-3-40"></a>            <span class="cf">else</span>:</span>
+<span id="cb3-41"><a href="#cb3-41" tabindex="-1" aria-label="code-block-3-41"></a>                <span class="co"># handle errors</span></span>
+<span id="cb3-42"><a href="#cb3-42" tabindex="-1" aria-label="code-block-3-42"></a>                <span class="bu">print</span>(<span class="ss">f"Downloading </span><span class="sc">{</span>jobs[job]<span class="sc">}</span><span class="ss"> failed."</span>)</span>
+<span id="cb3-43"><a href="#cb3-43" tabindex="-1" aria-label="code-block-3-43"></a></span>
+<span id="cb3-44"><a href="#cb3-44" tabindex="-1" aria-label="code-block-3-44"></a></span>
+<span id="cb3-45"><a href="#cb3-45" tabindex="-1" aria-label="code-block-3-45"></a><span class="bu">print</span>(<span class="ss">f"sequentialDownload: </span><span class="sc">{</span>timeit(sequentialDownload, <span class="bu">globals</span><span class="op">=</span><span class="bu">globals</span>(), number<span class="op">=</span><span class="dv">1</span>)<span class="sc">:.3f}</span><span class="ss"> s"</span>)</span>
+<span id="cb3-46"><a href="#cb3-46" tabindex="-1" aria-label="code-block-3-46"></a><span class="bu">print</span>(downloaded_files)</span>
+<span id="cb3-47"><a href="#cb3-47" tabindex="-1" aria-label="code-block-3-47"></a>downloaded_files <span class="op">=</span> []</span>
+<span id="cb3-48"><a href="#cb3-48" tabindex="-1" aria-label="code-block-3-48"></a><span class="bu">print</span>(<span class="ss">f"parallelDownload: </span><span class="sc">{</span>timeit(parallelDownload, <span class="bu">globals</span><span class="op">=</span><span class="bu">globals</span>(), number<span class="op">=</span><span class="dv">1</span>)<span class="sc">:.3f}</span><span class="ss"> s"</span>)</span>
+<span id="cb3-49"><a href="#cb3-49" tabindex="-1" aria-label="code-block-3-49"></a><span class="bu">print</span>(downloaded_files)</span></code></pre>
 </div>
 <p>Depending on your internet connection, results may vary
 significantly, but the parallel download will usually be quite a bit
@@ -809,8 +811,8 @@ any links that you are not going to use.
   "url": "https://rse.shef.ac.uk/pando-python/optimisation-latency.html",
   "identifier": "https://rse.shef.ac.uk/pando-python/optimisation-latency.html",
   "dateCreated": "2024-02-01",
-  "dateModified": "2025-05-11",
-  "datePublished": "2026-12-01"
+  "dateModified": "2026-12-03",
+  "datePublished": "2026-12-03"
 }
 
   </script><script>
